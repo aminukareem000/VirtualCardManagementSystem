@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36623.8 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VirtualCardManagementSystem.API", "VirtualCardManagementSystem.API\VirtualCardManagementSystem.API.csproj", "{B411D8F6-FB92-4392-B564-830F77984865}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VirtualCardManagementSystem.APP", "VirtualCardManagementSystem.APP\VirtualCardManagementSystem.APP.csproj", "{651FCE9E-78C1-487A-AB9C-53CE4B8E3B63}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VirtualCardManagementSystem.CORE", "VirtualCardManagementSystem.CORE\VirtualCardManagementSystem.CORE.csproj", "{DE049D92-B2ED-4527-9C2D-60C153F39DE3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VirtualCardManagementSystem.DAL", "VirtualCardManagementSystem.DAL\VirtualCardManagementSystem.DAL.csproj", "{C10703D9-0871-464E-A82A-F19CD2397CC8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B411D8F6-FB92-4392-B564-830F77984865}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B411D8F6-FB92-4392-B564-830F77984865}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B411D8F6-FB92-4392-B564-830F77984865}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B411D8F6-FB92-4392-B564-830F77984865}.Release|Any CPU.Build.0 = Release|Any CPU
+		{651FCE9E-78C1-487A-AB9C-53CE4B8E3B63}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{651FCE9E-78C1-487A-AB9C-53CE4B8E3B63}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{651FCE9E-78C1-487A-AB9C-53CE4B8E3B63}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{651FCE9E-78C1-487A-AB9C-53CE4B8E3B63}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DE049D92-B2ED-4527-9C2D-60C153F39DE3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DE049D92-B2ED-4527-9C2D-60C153F39DE3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DE049D92-B2ED-4527-9C2D-60C153F39DE3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DE049D92-B2ED-4527-9C2D-60C153F39DE3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C10703D9-0871-464E-A82A-F19CD2397CC8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C10703D9-0871-464E-A82A-F19CD2397CC8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C10703D9-0871-464E-A82A-F19CD2397CC8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C10703D9-0871-464E-A82A-F19CD2397CC8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F9DE6C65-C0EF-4005-A295-17B19681D96B}
+	EndGlobalSection
+EndGlobal

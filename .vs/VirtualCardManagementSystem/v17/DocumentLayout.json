@@ -1,0 +1,131 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Hpa\\Documents\\kareem\\code\\VirtualCardManagementSystem\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{DE049D92-B2ED-4527-9C2D-60C153F39DE3}|VirtualCardManagementSystem.CORE\\VirtualCardManagementSystem.CORE.csproj|c:\\users\\hpa\\documents\\kareem\\code\\virtualcardmanagementsystem\\virtualcardmanagementsystem.core\\virtualcardmanagementsystem.core.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{DE049D92-B2ED-4527-9C2D-60C153F39DE3}|VirtualCardManagementSystem.CORE\\VirtualCardManagementSystem.CORE.csproj|solutionrelative:virtualcardmanagementsystem.core\\virtualcardmanagementsystem.core.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C10703D9-0871-464E-A82A-F19CD2397CC8}|VirtualCardManagementSystem.DAL\\VirtualCardManagementSystem.DAL.csproj|c:\\users\\hpa\\documents\\kareem\\code\\virtualcardmanagementsystem\\virtualcardmanagementsystem.dal\\virtualcardmanagementsystem.dal.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{C10703D9-0871-464E-A82A-F19CD2397CC8}|VirtualCardManagementSystem.DAL\\VirtualCardManagementSystem.DAL.csproj|solutionrelative:virtualcardmanagementsystem.dal\\virtualcardmanagementsystem.dal.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{651FCE9E-78C1-487A-AB9C-53CE4B8E3B63}|VirtualCardManagementSystem.APP\\VirtualCardManagementSystem.APP.csproj|c:\\users\\hpa\\documents\\kareem\\code\\virtualcardmanagementsystem\\virtualcardmanagementsystem.app\\virtualcardmanagementsystem.app.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{651FCE9E-78C1-487A-AB9C-53CE4B8E3B63}|VirtualCardManagementSystem.APP\\VirtualCardManagementSystem.APP.csproj|solutionrelative:virtualcardmanagementsystem.app\\virtualcardmanagementsystem.app.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C10703D9-0871-464E-A82A-F19CD2397CC8}|VirtualCardManagementSystem.DAL\\VirtualCardManagementSystem.DAL.csproj|c:\\users\\hpa\\documents\\kareem\\code\\virtualcardmanagementsystem\\virtualcardmanagementsystem.dal\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C10703D9-0871-464E-A82A-F19CD2397CC8}|VirtualCardManagementSystem.DAL\\VirtualCardManagementSystem.DAL.csproj|solutionrelative:virtualcardmanagementsystem.dal\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DE049D92-B2ED-4527-9C2D-60C153F39DE3}|VirtualCardManagementSystem.CORE\\VirtualCardManagementSystem.CORE.csproj|c:\\users\\hpa\\documents\\kareem\\code\\virtualcardmanagementsystem\\virtualcardmanagementsystem.core\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DE049D92-B2ED-4527-9C2D-60C153F39DE3}|VirtualCardManagementSystem.CORE\\VirtualCardManagementSystem.CORE.csproj|solutionrelative:virtualcardmanagementsystem.core\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{651FCE9E-78C1-487A-AB9C-53CE4B8E3B63}|VirtualCardManagementSystem.APP\\VirtualCardManagementSystem.APP.csproj|c:\\users\\hpa\\documents\\kareem\\code\\virtualcardmanagementsystem\\virtualcardmanagementsystem.app\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{651FCE9E-78C1-487A-AB9C-53CE4B8E3B63}|VirtualCardManagementSystem.APP\\VirtualCardManagementSystem.APP.csproj|solutionrelative:virtualcardmanagementsystem.app\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "VirtualCardManagementSystem.DAL.csproj",
+              "DocumentMoniker": "C:\\Users\\Hpa\\Documents\\kareem\\code\\VirtualCardManagementSystem\\VirtualCardManagementSystem.DAL\\VirtualCardManagementSystem.DAL.csproj",
+              "RelativeDocumentMoniker": "VirtualCardManagementSystem.DAL\\VirtualCardManagementSystem.DAL.csproj",
+              "ToolTip": "C:\\Users\\Hpa\\Documents\\kareem\\code\\VirtualCardManagementSystem\\VirtualCardManagementSystem.DAL\\VirtualCardManagementSystem.DAL.csproj",
+              "RelativeToolTip": "VirtualCardManagementSystem.DAL\\VirtualCardManagementSystem.DAL.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-15T19:05:53.016Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "VirtualCardManagementSystem.CORE.csproj",
+              "DocumentMoniker": "C:\\Users\\Hpa\\Documents\\kareem\\code\\VirtualCardManagementSystem\\VirtualCardManagementSystem.CORE\\VirtualCardManagementSystem.CORE.csproj",
+              "RelativeDocumentMoniker": "VirtualCardManagementSystem.CORE\\VirtualCardManagementSystem.CORE.csproj",
+              "ToolTip": "C:\\Users\\Hpa\\Documents\\kareem\\code\\VirtualCardManagementSystem\\VirtualCardManagementSystem.CORE\\VirtualCardManagementSystem.CORE.csproj",
+              "RelativeToolTip": "VirtualCardManagementSystem.CORE\\VirtualCardManagementSystem.CORE.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-15T19:05:04.823Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "VirtualCardManagementSystem.APP.csproj",
+              "DocumentMoniker": "C:\\Users\\Hpa\\Documents\\kareem\\code\\VirtualCardManagementSystem\\VirtualCardManagementSystem.APP\\VirtualCardManagementSystem.APP.csproj",
+              "RelativeDocumentMoniker": "VirtualCardManagementSystem.APP\\VirtualCardManagementSystem.APP.csproj",
+              "ToolTip": "C:\\Users\\Hpa\\Documents\\kareem\\code\\VirtualCardManagementSystem\\VirtualCardManagementSystem.APP\\VirtualCardManagementSystem.APP.csproj",
+              "RelativeToolTip": "VirtualCardManagementSystem.APP\\VirtualCardManagementSystem.APP.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-15T19:00:34.679Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Class1.cs",
+              "DocumentMoniker": "C:\\Users\\Hpa\\Documents\\kareem\\code\\VirtualCardManagementSystem\\VirtualCardManagementSystem.DAL\\Class1.cs",
+              "RelativeDocumentMoniker": "VirtualCardManagementSystem.DAL\\Class1.cs",
+              "ToolTip": "C:\\Users\\Hpa\\Documents\\kareem\\code\\VirtualCardManagementSystem\\VirtualCardManagementSystem.DAL\\Class1.cs",
+              "RelativeToolTip": "VirtualCardManagementSystem.DAL\\Class1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-15T18:58:00.728Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Class1.cs",
+              "DocumentMoniker": "C:\\Users\\Hpa\\Documents\\kareem\\code\\VirtualCardManagementSystem\\VirtualCardManagementSystem.CORE\\Class1.cs",
+              "RelativeDocumentMoniker": "VirtualCardManagementSystem.CORE\\Class1.cs",
+              "ToolTip": "C:\\Users\\Hpa\\Documents\\kareem\\code\\VirtualCardManagementSystem\\VirtualCardManagementSystem.CORE\\Class1.cs",
+              "RelativeToolTip": "VirtualCardManagementSystem.CORE\\Class1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-15T18:56:52.863Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Class1.cs",
+              "DocumentMoniker": "C:\\Users\\Hpa\\Documents\\kareem\\code\\VirtualCardManagementSystem\\VirtualCardManagementSystem.APP\\Class1.cs",
+              "RelativeDocumentMoniker": "VirtualCardManagementSystem.APP\\Class1.cs",
+              "ToolTip": "C:\\Users\\Hpa\\Documents\\kareem\\code\\VirtualCardManagementSystem\\VirtualCardManagementSystem.APP\\Class1.cs",
+              "RelativeToolTip": "VirtualCardManagementSystem.APP\\Class1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-15T18:55:22.895Z"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{c9c0ae26-aa77-11d2-b3f0-0000f87570ee}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
