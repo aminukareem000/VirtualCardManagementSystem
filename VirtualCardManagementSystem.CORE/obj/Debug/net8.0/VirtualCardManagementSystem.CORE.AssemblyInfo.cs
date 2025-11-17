@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("VirtualCardManagementSystem.CORE")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4ee1ed4188490c533910a5ccda900dec7ae245bf")]
 [assembly: System.Reflection.AssemblyProductAttribute("VirtualCardManagementSystem.CORE")]
 [assembly: System.Reflection.AssemblyTitleAttribute("VirtualCardManagementSystem.CORE")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
