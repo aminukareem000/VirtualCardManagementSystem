@@ -1,22 +1,26 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using VirtualCardManagementSystem.CORE.Enum;
-using VirtualCardManagementSystem.CORE.ValueObjects;
-using VirtualCardManagementSystem.CORE.ValueObjects.CustomerID;
-
-namespace VirtualCardManagementSystem.CORE.Entities
+﻿namespace VirtualCardManagement.Core.Entities
 {
-    public class VirtualCard
+ 
+    using VirtualCardManagementSystem.CORE.Entities;
+    using VirtualCardManagementSystem.CORE.Enum;
+    using VirtualCardManagementSystem.CORE.Events.Base;
+    using VirtualCardManagementSystem.CORE.Events.Fundings;
+    using VirtualCardManagementSystem.CORE.Events.VirtualCards;
+    using VirtualCardManagementSystem.CORE.Exceptions;
+    using VirtualCardManagementSystem.CORE.Interface;
+    using VirtualCardManagementSystem.CORE.ValueObjects;
+    using VirtualCardManagementSystem.CORE.ValueObjects.CustomerID;
+
+    public class VirtualCard : IEntity
     {
-        public VirtualAccountID virtualcardId { get; private set; }
-        public UserID UserId { get; private set; }
-        public CustomerID customerID { get; private set; }
-        public string CardNumber { get; private set; } // Encrypted
-        public string MaskedCardNumber { get; private set; } // e.g., ****1234
-        public string Cvv { get; private set; } // Encrypted
+        private readonly List<IDomainEvent> _domainEvents = new();
+        public IReadOnlyCollection<IDomainEvent> DomainEvents => _domainEvents.AsReadOnly();
+
+        public VirtualAccountID CardId { get; private set; }
+        public CustomerID CustomerId { get; private set; }
+        public string CardNumber { get; private set; }
+        public string MaskedCardNumber { get; private set; }
+        public string Cvv { get; private set; }
         public DateTime ExpiryDate { get; private set; }
         public string Currency { get; private set; }
         public Money SpendingLimit { get; private set; }
@@ -26,25 +30,20 @@ namespace VirtualCardManagementSystem.CORE.Entities
         public Money Balance { get; private set; }
         public DateTime CreatedAt { get; private set; }
 
-        // Navigation properties
         private readonly List<Transaction> _transactions = new();
         public IReadOnlyCollection<Transaction> Transactions => _transactions.AsReadOnly();
 
-        private readonly List<Funding> _fundings = new();
-        public IReadOnlyCollection<Funding> Fundings => _fundings.AsReadOnly();
+        public Customer Customer { get; private set; }
 
-        // Reference to parent User
-        public User User { get; private set; }
+        private VirtualCard() { }
 
-        // Private constructor for EF Core
-        //private VirtualCard() { }
-
-        public VirtualCard(VirtualAccountID virtualcardId, UserID userID, CustomerID customerID, string cardNumber,
-                          string maskedCardNumber, string cvv, DateTime expiryDate,
-                          string currency, Money spendingLimit, Money dailyLimit)
+        public VirtualCard(VirtualAccountID cardId, CustomerID customerId,
+                          string cardNumber, string maskedCardNumber, string cvv,
+                          DateTime expiryDate, string currency,
+                          Money spendingLimit, Money dailyLimit)
         {
-            virtualcardId = virtualcardId ?? throw new ArgumentNullException(nameof(virtualcardId));
-            userID = userID ?? throw new ArgumentNullException(nameof(userID));
+            CardId = cardId ?? throw new ArgumentNullException(nameof(cardId));
+            CustomerId = customerId ?? throw new ArgumentNullException(nameof(customerId));
             CardNumber = cardNumber ?? throw new ArgumentNullException(nameof(cardNumber));
             MaskedCardNumber = maskedCardNumber ?? throw new ArgumentNullException(nameof(maskedCardNumber));
             Cvv = cvv ?? throw new ArgumentNullException(nameof(cvv));
@@ -53,97 +52,75 @@ namespace VirtualCardManagementSystem.CORE.Entities
             SpendingLimit = spendingLimit ?? throw new ArgumentNullException(nameof(spendingLimit));
             DailyLimit = dailyLimit ?? throw new ArgumentNullException(nameof(dailyLimit));
             Balance = Money.Zero(currency);
-            IsActive = false; // Cards start inactive
+            IsActive = false;
             IsFrozen = false;
             CreatedAt = DateTime.UtcNow;
+
+            AddDomainEvent(new VirtualCardCreatedEvent(
+                cardId, customerId, maskedCardNumber, currency, spendingLimit.Amount));
         }
 
-        // Domain methods
         public void Activate()
         {
             if (IsFrozen)
-                throw new InvalidOperationException("Cannot activate a frozen card");
+                throw new CardFrozenException(CardId);
 
             IsActive = true;
+            AddDomainEvent(new VirtualCardActivatedEvent(CardId, CustomerId, MaskedCardNumber));
         }
 
-        public void Deactivate()
+        public void Deactivate(string reason = null)
         {
             IsActive = false;
+            AddDomainEvent(new VirtualCardDeactivatedEvent(CardId, CustomerId, reason));
         }
 
-        public void Freeze()
+        public void Freeze(UserID frozenBy, string reason = null)
         {
             IsFrozen = true;
             IsActive = false;
+            AddDomainEvent(new VirtualCardFrozenEvent(CardId, CustomerId, frozenBy, reason));
         }
 
-        public void Unfreeze()
+        public void Unfreeze(UserID unfrozenBy)
         {
             IsFrozen = false;
+            AddDomainEvent(new VirtualCardUnfrozenEvent(CardId, CustomerId, unfrozenBy));
         }
 
         public void FundCard(Money amount)
         {
             if (amount.Currency != Balance.Currency)
-                throw new InvalidOperationException("Currency mismatch");
+                throw new InvalidCurrencyException(Balance.Currency, amount.Currency);
 
             Balance = Balance.Add(amount);
+            AddDomainEvent(new CardFundedEvent(CardId, CustomerId, amount, Balance));
         }
 
         public void DebitCard(Money amount)
         {
             if (!IsActive)
-                throw new InvalidOperationException("Card is not active");
+                throw new CardNotActiveException(CardId);
 
             if (IsFrozen)
-                throw new InvalidOperationException("Card is frozen");
+                throw new CardFrozenException(CardId);
 
             if (amount.Currency != Balance.Currency)
-                throw new InvalidOperationException("Currency mismatch");
+                throw new InvalidCurrencyException(Balance.Currency, amount.Currency);
 
             if (amount.IsGreaterThan(Balance))
-                throw new InvalidOperationException("Insufficient card balance");
+                throw new InsufficientBalanceException(amount, Balance);
 
             if (amount.IsGreaterThan(SpendingLimit))
-                throw new InvalidOperationException("Exceeds spending limit");
+                throw new SpendingLimitExceededException(amount, SpendingLimit);
 
             Balance = Balance.Subtract(amount);
         }
 
-        public void UpdateSpendingLimit(Money newLimit)
-        {
-            if (newLimit.Currency != Currency)
-                throw new InvalidOperationException("Currency mismatch");
-
-            SpendingLimit = newLimit;
-        }
-
-        public void UpdateDailyLimit(Money newLimit)
-        {
-            if (newLimit.Currency != Currency)
-                throw new InvalidOperationException("Currency mismatch");
-
-            DailyLimit = newLimit;
-        }
-
-        public void AddTransaction(Transaction transaction)
-        {
-            if (transaction == null)
-                throw new ArgumentNullException(nameof(transaction));
-
-            _transactions.Add(transaction);
-        }
-
-        public void AddFunding(Funding funding)
-        {
-            if (funding == null)
-                throw new ArgumentNullException(nameof(funding));
-
-            _fundings.Add(funding);
-        }
-
         public bool IsExpired() => DateTime.UtcNow > ExpiryDate;
-    }
 
+        public void AddDomainEvent(IDomainEvent eventItem) => _domainEvents.Add(eventItem);
+        public void RemoveDomainEvent(IDomainEvent eventItem) => _domainEvents.Remove(eventItem);
+        public void ClearDomainEvents() => _domainEvents.Clear();
+    }
 }
