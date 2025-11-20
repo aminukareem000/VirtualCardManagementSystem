@@ -15,4 +15,9 @@
     <Folder Include="VirtualAccounts\Queries\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\VirtualCardManagementSystem.CORE\VirtualCardManagementSystem.CORE.csproj" />
+    <ProjectReference Include="..\VirtualCardManagementSystem.DAL\VirtualCardManagementSystem.DAL.csproj" />
+  </ItemGroup>
+
 </Project>

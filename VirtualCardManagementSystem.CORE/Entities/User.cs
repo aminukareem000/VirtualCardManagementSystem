@@ -5,16 +5,17 @@ using System.Text;
 using System.Threading.Tasks;
 namespace VirtualCardManagement.Core.Entities
 {
-   
+
     using VirtualCardManagementSystem.CORE.Entities;
     using VirtualCardManagementSystem.CORE.Enum;
     using VirtualCardManagementSystem.CORE.Events.Base;
     using VirtualCardManagementSystem.CORE.Interface;
 
-    
+
     /// User Entity - Represents system administrators/internal users
 
-    public class User : IEntity
+    //public class User : IEntity
+    public class User
     {
         private readonly List<IDomainEvent> _domainEvents = new();
         public IReadOnlyCollection<IDomainEvent> DomainEvents => _domainEvents.AsReadOnly();
@@ -60,4 +61,3 @@ namespace VirtualCardManagement.Core.Entities
         public void ClearDomainEvents() => _domainEvents.Clear();
     }
 }
-

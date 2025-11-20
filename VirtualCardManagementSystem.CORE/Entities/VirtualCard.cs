@@ -11,7 +11,8 @@
     using VirtualCardManagementSystem.CORE.ValueObjects;
     using VirtualCardManagementSystem.CORE.ValueObjects.CustomerID;
 
-    public class VirtualCard : IEntity
+    //public class VirtualCard : IEntity
+        public class VirtualCard
     {
         private readonly List<IDomainEvent> _domainEvents = new();
         public IReadOnlyCollection<IDomainEvent> DomainEvents => _domainEvents.AsReadOnly();

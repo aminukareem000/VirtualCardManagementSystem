@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Runtime.Serialization;
 
 namespace VirtualCardManagementSystem.CORE.Exceptions
 {
-    public abstract class DomainException : Exception
+    public class DomainException : Exception, ISerializable
     {
-        protected DomainException(string message) : base(message)
+        public DomainException(string message) : base(message)
         {
         }
 
